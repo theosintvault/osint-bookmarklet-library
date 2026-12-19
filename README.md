@@ -1,24 +1,11 @@
 # OSINT Bookmarklet Library
 
-Browser-native JavaScript bookmarklets for collecting page metadata and identifying useful on-page pivots.
+The Python catalog implementation is in `osint_bookmarklet_library.py`. It exposes categorized bookmarklet metadata. The current catalog describes embedded bookmarklets and does not contain standalone JavaScript payloads.
 
-## Available bookmarklets
+## Requirements
 
-- Page metadata
-- Page links
-- Email addresses
-- Phone numbers
-- Page headings
-- Page images
+Python 3.10 or later. The Multi-Search Launcher also requires `aiohttp` (`python -m pip install aiohttp`).
 
-## Use
+## Source
 
-```js
-import { listBookmarklets, runBookmarklet, createBookmarkletUrl } from "./bookmarklets.js";
-
-console.table(listBookmarklets());
-const metadata = runBookmarklet("pageMetadata");
-const url = createBookmarkletUrl("pageLinks");
-```
-
-Copy a generated URL into a browser bookmark's URL field to run it on the active page. Review the source before using bookmarklets on sensitive pages. Results remain in the browser session and are not sent to a remote service by this library.
+The implementation is in the Python module at the repository root. Import the module to use its class API, or run the documented CLI commands where provided.
