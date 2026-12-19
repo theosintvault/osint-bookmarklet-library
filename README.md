@@ -1,15 +1,24 @@
-# Bookmarklet Library
+# OSINT Bookmarklet Library
 
-A collection of browser-native JavaScript utilities for instant, on-page metadata extraction and entity pivoting.
+Browser-native JavaScript bookmarklets for collecting page metadata and identifying useful on-page pivots.
 
-[Open Library](https://theosintvault.io)
+## Available bookmarklets
 
-## Core Capabilities
-* On-Page Extraction: Rapidly pull metadata from social profiles and public records without leaving the page.
-* Pivoting Logic: Instant transitions from on-page usernames to external lookup engines.
-* Zero-Footprint: Lightweight scripts that execute in the browser session with no external dependencies.
+- Page metadata
+- Page links
+- Email addresses
+- Phone numbers
+- Page headings
+- Page images
 
-## Technical Specifications
-* Language: JavaScript (ES6+)
-* Deployment: Drag-and-drop browser utility
+## Use
 
+```js
+import { listBookmarklets, runBookmarklet, createBookmarkletUrl } from "./bookmarklets.js";
+
+console.table(listBookmarklets());
+const metadata = runBookmarklet("pageMetadata");
+const url = createBookmarkletUrl("pageLinks");
+```
+
+Copy a generated URL into a browser bookmark's URL field to run it on the active page. Review the source before using bookmarklets on sensitive pages. Results remain in the browser session and are not sent to a remote service by this library.
