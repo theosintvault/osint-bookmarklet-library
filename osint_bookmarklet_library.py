@@ -5,8 +5,8 @@ from datetime import datetime
 
 class OSINTBookmarkletLibrary:
     """
-    Catalog of bookmarklet names, categories, and descriptions.
-    The executable JavaScript functions are in bookmarklets.js.
+    Catalog of bookmarklet names, categories, and descriptions. The executable
+    JavaScript functions are in bookmarklets.js.
     """
     
     def __init__(self):
