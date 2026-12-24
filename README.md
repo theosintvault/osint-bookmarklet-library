@@ -4,7 +4,7 @@ The Python catalog implementation is in `osint_bookmarklet_library.py`. It expos
 
 ## Requirements
 
-Python 3.10 or later. The Multi-Search Launcher also requires `aiohttp` (`python -m pip install aiohttp`).
+Python 3.10 or later.
 
 ## Source
 
