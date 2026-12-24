@@ -1,11 +1,35 @@
 # OSINT Bookmarklet Library
 
-The Python catalog implementation is in `osint_bookmarklet_library.py`. It exposes categorized bookmarklet metadata. The current catalog describes embedded bookmarklets and does not contain standalone JavaScript payloads.
+JavaScript bookmarklet functions and a Python catalog for extracting selected information from the page you are viewing.
 
-## Requirements
+## Included bookmarklets
 
-Python 3.10 or later.
+- Page title, URL, description, canonical URL, and language.
+- HTTP and HTTPS links.
+- Email address strings and common North American phone number strings in visible page text.
+- Page headings.
+- Image URLs, alternative text, and dimensions.
 
-## Source
+The bookmarklets run against the page where you invoke them. Review the code before using a bookmarklet on a page that contains private or sensitive information.
 
-The implementation is in the Python module at the repository root. Import the module to use its class API, or run the documented CLI commands where provided.
+## Install and inspect
+
+1. Clone this repository: `git clone https://github.com/theosintvault/osint-bookmarklet-library.git`.
+2. Open `bookmarklets.js` and inspect the function for the item you want to use.
+3. Import `createBookmarkletUrl` from the module and pass an ID returned by `listBookmarklets()`.
+4. Add the generated URL as a browser bookmark, then run it only on a page you are authorized to inspect.
+
+## Source files
+
+- `bookmarklets.js`: JavaScript bookmarklet definitions and URL builder.
+- `osint_bookmarklet_library.py`: Python catalog metadata.
+- `package.json`: JavaScript test configuration.
+- `tests/bookmarklets.test.js`: bookmarklet tests.
+
+## Tests
+
+Run the JavaScript tests with:
+
+```sh
+npm test
+```
