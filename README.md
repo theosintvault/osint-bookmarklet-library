@@ -1,8 +1,8 @@
 # OSINT Bookmarklet Library
 
-JavaScript bookmarklet functions and a Python catalog for extracting selected information from the page you are viewing.
+JavaScript functions that read selected information from the page you are viewing, plus a Python catalog module.
 
-## Included bookmarklets
+## Included functions
 
 - Page title, URL, description, canonical URL, and language.
 - HTTP and HTTPS links.
@@ -10,26 +10,26 @@ JavaScript bookmarklet functions and a Python catalog for extracting selected in
 - Page headings.
 - Image URLs, alternative text, and dimensions.
 
-The bookmarklets run against the page where you invoke them. Review the code before using a bookmarklet on a page that contains private or sensitive information.
+This repository contains six bookmarklet functions. It is not the source for the larger hosted Bookmarklet Library.
 
 ## Install and inspect
 
-1. Clone this repository: `git clone https://github.com/theosintvault/osint-bookmarklet-library.git`.
-2. Open `bookmarklets.js` and inspect the function for the item you want to use.
-3. Import `createBookmarkletUrl` from the module and pass an ID returned by `listBookmarklets()`.
-4. Add the generated URL as a browser bookmark, then run it only on a page you are authorized to inspect.
+1. Clone the repository: `git clone https://github.com/theosintvault/osint-bookmarklet-library.git`.
+2. Open `bookmarklets.js` and inspect the function you intend to run.
+3. List available IDs with `node --input-type=module -e "import('./bookmarklets.js').then(({listBookmarklets}) => console.log(listBookmarklets()))"`.
+4. Generate a bookmark URL with `node --input-type=module -e "import('./bookmarklets.js').then(({createBookmarkletUrl}) => console.log(createBookmarkletUrl('pageMetadata')))"`. Replace `pageMetadata` with the ID you reviewed, then copy the printed URL into a browser bookmark.
+
+Run the source check with:
+
+```sh
+npm run check
+```
 
 ## Source files
 
-- `bookmarklets.js`: JavaScript bookmarklet definitions and URL builder.
+- `bookmarklets.js`: JavaScript bookmarklet functions and URL builder.
 - `osint_bookmarklet_library.py`: Python catalog metadata.
-- `package.json`: JavaScript test configuration.
-- `tests/bookmarklets.test.js`: bookmarklet tests.
+- `package.json`: JavaScript module and check command.
+- `tests/bookmarklets.test.js`: JavaScript tests.
 
-## Tests
-
-Run the JavaScript tests with:
-
-```sh
-npm test
-```
+Live library: https://theosintvault.io/osint-bookmarklet-library
