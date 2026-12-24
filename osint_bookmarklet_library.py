@@ -5,8 +5,8 @@ from datetime import datetime
 
 class OSINTBookmarkletLibrary:
     """
-    OSINT Bookmarklet Library: Browser Automation Tools
-    Collection of 60+ JavaScript bookmarklets for rapid metadata extraction and analysis.
+    Catalog of bookmarklet names, categories, and descriptions.
+    The executable JavaScript functions are in bookmarklets.js.
     """
     
     def __init__(self):
@@ -30,7 +30,7 @@ class OSINTBookmarkletLibrary:
         ]
     
     def _load_bookmarklet_collection(self) -> Dict:
-        """Load all 60+ bookmarklets organized by category."""
+        """Load the bookmarklet metadata grouped by category."""
         return {
             "page_metadata": {
                 "extract_html_headers": {
@@ -306,7 +306,7 @@ class OSINTBookmarkletLibrary:
         }
     
     def export_bookmarklet_list(self, format: str = "json") -> str:
-        """Export complete bookmarklet library."""
+        """Export the bookmarklet metadata."""
         if format == "json":
             return json.dumps(self.bookmarklets, indent=2, default=str)
         
